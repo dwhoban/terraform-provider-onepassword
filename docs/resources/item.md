@@ -181,11 +181,13 @@ resource "onepassword_item" "example_pin" {
 
 ### Read-Only
 
+- `created_at` (String) The date and time the item was created in 1Password, as an RFC 3339 timestamp in UTC.
 - `fingerprint` (String) (Only applies to the SSH key category) The SHA256 fingerprint of the generated public key.
 - `id` (String) The Terraform resource identifier for this item in the format `vaults/<vault_id>/items/<item_id>`.
 - `key_type` (String) (Only applies to the SSH key category) The type of the generated key, e.g. `Ed25519` or `RSA, 2048-bit`.
 - `private_key` (String, Sensitive) SSH Private key in OpenSSH format.
 - `public_key` (String) SSH Public Key for this item.
+- `updated_at` (String) The date and time the item was last changed in 1Password, as an RFC 3339 timestamp in UTC. This is the item's own modification time, so it also moves when the item is changed outside Terraform.
 - `uuid` (String) The UUID of the item. Item identifiers are unique within a specific vault.
 
 <a id="nestedblock--password_recipe"></a>
